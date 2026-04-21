@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="favicon.ico">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raj Construction — Infrastructure · Excellence · Trust</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#EFEDE8;--fg:#0F1E3D;--muted:rgba(15,30,61,0.55);--line:rgba(15,30,61,0.18);--lineS:rgba(15,30,61,0.35);--surface:#E3E1DB;--accent:#E5A53A;--invBg:#0F1E3D;--invFg:#EFEDE8;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter Tight',system-ui,sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:300;letter-spacing:-.035em;line-height:.95;}
+.eye{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+.eye .no{color:var(--accent);}
+a{color:inherit;text-decoration:none;}
+.grain::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");mix-blend-mode:overlay;opacity:.3;z-index:9999;}
+#sprog{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:200;width:0;transition:width 60ms linear;}
+[data-r]{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.23,1,.32,1),transform .9s cubic-bezier(.23,1,.32,1);}
+[data-r].vis{opacity:1;transform:translateY(0);}
+@keyframes rise{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes mq0{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes mq1{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:24px 48px;display:flex;justify-content:space-between;align-items:center;}
+nav .logo{font-family:'Fraunces',serif;font-weight:400;font-size:18px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;}
+nav .logo img{width:40px;height:40px;object-fit:contain;}
+nav .logo em{font-style:italic;opacity:.65;margin-left:4px;}
+nav .links{display:flex;gap:28px;}
+nav .links a{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;transition:color .2s;}
+nav .links a:hover{color:var(--accent);}
+.nb{background:transparent;border:1px solid var(--line);padding:10px 16px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg);display:flex;align-items:center;gap:8px;transition:all .2s;}
+.nb:hover{border-color:var(--accent);color:var(--accent);}
+.nbf{background:var(--fg);color:var(--bg);border:1px solid var(--fg);padding:10px 18px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;transition:all .2s;}
+.nbf:hover{background:var(--accent);border-color:var(--accent);}
+
+/* WALK */
+#walk{position:fixed;inset:0;z-index:300;background:var(--invBg);color:var(--invFg);cursor:pointer;overflow:hidden;}
+#walk.gone{display:none;}
+#walk .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:300;font-size:clamp(60px,14vw,180px);line-height:.88;letter-spacing:-.045em;}
+.mw{position:relative;display:inline-block;margin:0 16px;}
+.mw .g{opacity:.15;}
+.mw .f{position:absolute;left:0;top:0;width:0;overflow:hidden;white-space:nowrap;color:var(--accent);transition:width 1.2s cubic-bezier(.77,0,.175,1);}
+.mw.on .f{width:100%;}
+#walk .ctr{position:absolute;bottom:32px;right:48px;font-family:'Fraunces',serif;font-weight:300;font-size:84px;line-height:1;letter-spacing:-.04em;color:var(--accent);}
+#walk .ch{position:absolute;bottom:32px;left:48px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,237,232,.66);}
+#walk .br{position:absolute;bottom:16px;left:48px;right:48px;height:2px;background:rgba(239,237,232,.15);}
+#walk .bf{height:100%;background:var(--accent);width:0;transition:width .1s linear;}
+#walk .tl{position:absolute;top:28px;left:48px;right:48px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid rgba(239,237,232,.12);padding-bottom:14px;}
+
+/* HERO */
+.hero{min-height:100vh;padding:110px 48px 60px;border-bottom:1px solid var(--line);overflow:hidden;}
+.hero .m{display:flex;justify-content:space-between;margin-bottom:80px;}
+.hero h1{font-size:clamp(48px,14vw,220px);line-height:.88;letter-spacing:-.045em;}
+.hero h1 em{color:var(--accent);}
+.hero .rl{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;}
+.hero .rl span{display:inline-block;transform:translateY(100%);animation:rise 1s cubic-bezier(.77,0,.175,1) forwards;}
+.hero .rl:nth-child(2) span{animation-delay:.08s}
+.hero .rl:nth-child(3) span{animation-delay:.16s}
+.hero .rl:nth-child(4) span{animation-delay:.24s}
+.hero .bt{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;margin-top:120px;align-items:end;}
+.hero p{font-size:18px;line-height:1.55;max-width:560px;}
+.hero p span{color:var(--muted);}
+.hero .st{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-top:1px solid var(--lineS);padding-top:24px;}
+.hero .st .v{font-family:'Fraunces',serif;font-size:42px;line-height:1;letter-spacing:-.03em;}
+.hero .st .l{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px;}
+
+/* ABOUT */
+.about{padding:140px 48px 160px;border-bottom:1px solid var(--line);}
+.about .gr{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;margin-top:60px;}
+.about .im{height:440px;background:var(--surface);background-image:repeating-linear-gradient(135deg,rgba(15,30,61,.04) 0 1px,transparent 1px 10px);}
+.about .mn{font-family:'Fraunces',serif;font-size:56px;line-height:1.08;letter-spacing:-.025em;}
+.about .mn .w{display:inline-block;margin-right:.26em;opacity:.12;transition:opacity .6s;}
+.about .mn .w.lit{opacity:1;}
+.about .mn .w.acc{color:var(--accent);font-style:italic;}
+
+/* SERVICES */
+.services{padding:140px 48px 80px;border-bottom:1px solid var(--line);}
+.services h2{font-size:88px;margin:48px 0 100px;max-width:16ch;}
+.services h2 em{color:var(--accent);}
+.sg{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);}
+.sc{border-bottom:1px solid var(--line);padding:40px 32px 48px;transition:background .3s;cursor:default;}
+.sc:nth-child(odd){border-right:1px solid var(--line);}
+.sc:hover{background:var(--surface);}
+.sc .sn{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--muted);margin-bottom:20px;}
+.sc h3{font-family:'Fraunces',serif;font-size:34px;line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;max-width:18ch;}
+.sc p{font-size:15px;line-height:1.55;color:var(--muted);max-width:460px;}
+.sc .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;}
+.sc .tg span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);}
+
+/* FINANCIAL */
+.fin{padding:140px 48px;border-bottom:1px solid var(--line);background:var(--invBg);color:var(--invFg);}
+.fin h2{font-size:80px;margin:60px 0 32px;}
+.fin h2 em{color:var(--accent);}
+.fin .fg{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;margin-top:60px;align-items:end;}
+.fin svg text{fill:rgba(239,237,232,.55);font-family:'JetBrains Mono',monospace;}
+.fin svg .pt{fill:var(--accent);}
+.fin svg .vl{fill:var(--invFg);font-family:'Fraunces',serif;font-size:13px;}
+
+/* CLIENTS */
+.cli{padding:140px 0;border-bottom:1px solid var(--line);overflow:hidden;}
+.cli h2{font-size:88px;margin:48px 0 80px;padding:0 48px;max-width:18ch;}
+.cli h2 em{color:var(--accent);}
+.mr{border-top:1px solid var(--line);padding:28px 0;overflow:hidden;}
+.mr:last-child{border-bottom:1px solid var(--line);}
+.mi{display:flex;gap:64px;white-space:nowrap;width:max-content;}
+.mr:nth-child(1) .mi{animation:mq0 60s linear infinite;}
+.mr:nth-child(2) .mi{animation:mq1 75s linear infinite;}
+.mi span{font-family:'Fraunces',serif;font-weight:300;font-size:44px;letter-spacing:-.02em;}
+.mi span::after{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-left:64px;vertical-align:middle;}
+
+/* SAFETY */
+.saf{padding:140px 48px;border-bottom:1px solid var(--line);}
+.saf h2{font-size:80px;margin:0 0 36px;}
+.saf h2 em{color:var(--accent);}
+.saf .sg{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;margin-top:60px;}
+.saf .si{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;padding:28px 0;border-bottom:1px solid var(--line);}
+.saf .si .nm{font-family:'Fraunces',serif;font-size:56px;line-height:1;letter-spacing:-.035em;color:var(--accent);white-space:nowrap;}
+
+/* FLEET */
+.flt{padding:140px 48px 100px;border-bottom:1px solid var(--line);}
+.flt h2{font-size:88px;margin:48px 0 80px;max-width:18ch;}
+.flt h2 em{color:var(--accent);}
+.flg{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);}
+.flc{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 24px;}
+.flc .v{font-family:'Fraunces',serif;font-size:54px;line-height:1;letter-spacing:-.035em;}
+.flc .l{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:16px;line-height:1.4;}
+
+/* CONTACT */
+.cnt{padding:160px 48px 60px;background:var(--invBg);color:var(--invFg);}
+.cnt h2{font-size:clamp(52px,12vw,180px);margin:80px 0 100px;display:flex;align-items:baseline;gap:40px;flex-wrap:wrap;}
+.cnt h2 img{width:140px;height:140px;object-fit:contain;mix-blend-mode:screen;}
+.cnt h2 em{color:var(--accent);}
+.cnt .of{display:grid;grid-template-columns:repeat(3,1fr) 1fr;gap:40px;border-top:1px solid rgba(239,237,232,.2);padding-top:40px;}
+.cnt .ot{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(239,237,232,.55);margin-bottom:14px;}
+.cnt .ol{font-family:'Fraunces',serif;font-size:20px;line-height:1.4;letter-spacing:-.01em;}
+.cnt .oa{color:var(--accent);}
+.cnt .ft{margin-top:120px;padding-top:24px;border-top:1px solid rgba(239,237,232,.2);display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,237,232,.4);}
+
+/* LOGIN MODAL */
+.mbg{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;animation:fadeIn .3s;}
+.mbg.open{display:flex;}
+.mb{width:440px;background:var(--bg);color:var(--fg);padding:40px;border:1px solid var(--line);position:relative;}
+.mb h3{font-size:44px;margin:10px 0 22px;}
+.mb h3 em{color:var(--accent);}
+.mb .cl{position:absolute;top:14px;right:14px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;font-family:'JetBrains Mono',monospace;}
+.mb .tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:22px;}
+.mb .tabs button{flex:1;background:none;border:none;border-bottom:2px solid transparent;padding:10px 0;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:all .2s;}
+.mb .tabs button.ac{color:var(--fg);border-bottom-color:var(--accent);}
+.fd{margin-bottom:14px;}
+.fd label{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.fd input{width:100%;padding:12px 14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-family:'Inter Tight',sans-serif;font-size:15px;outline:none;transition:border-color .2s;}
+.fd input:focus{border-color:var(--accent);}
+.lsb{width:100%;padding:16px;background:var(--fg);color:var(--bg);border:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:8px;}
+.lsb:hover{background:var(--accent);color:var(--invBg);}
+.lm{padding:10px 14px;font-size:12px;margin-bottom:16px;display:none;}
+.lm.err{display:block;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:#dc2626;}
+.lm.ok{display:block;background:rgba(229,165,58,.08);border:1px solid rgba(229,165,58,.2);color:var(--accent);}
+
+@media(max-width:768px){
+nav{padding:16px 20px;}nav .links{display:none;}
+.hero{padding:80px 20px 40px;}.hero .m{flex-direction:column;gap:8px;margin-bottom:40px;}.hero h1{font-size:68px;}.hero .bt{grid-template-columns:1fr;gap:32px;margin-top:48px;}.hero .st .v{font-size:28px;}
+.about{padding:80px 20px;}.about .gr{grid-template-columns:1fr;gap:40px;}.about .mn{font-size:28px;}.about .im{height:260px;}
+.services{padding:80px 20px 40px;}.services h2{font-size:40px;margin:28px 0 48px;}.sg{grid-template-columns:1fr;}.sc{padding:28px 0;}.sc:nth-child(odd){border-right:none;}.sc h3{font-size:24px;}
+.fin{padding:80px 20px;}.fin h2{font-size:40px;margin:32px 0 20px;}.fin .fg{grid-template-columns:1fr;gap:40px;}
+.cli h2{font-size:40px;padding:0 20px;margin:28px 0 40px;}.mi span{font-size:24px;}.mi span::after{width:6px;height:6px;margin-left:36px;}
+.saf{padding:80px 20px;}.saf h2{font-size:40px;}.saf .sg{grid-template-columns:1fr;gap:40px;}.saf .si .nm{font-size:34px;}
+.flt{padding:80px 20px;}.flt h2{font-size:40px;margin:28px 0 40px;}.flg{grid-template-columns:1fr 1fr;}.flc .v{font-size:34px;}
+.cnt{padding:100px 20px 40px;}.cnt h2{font-size:52px;margin:40px 0 48px;gap:16px;}.cnt h2 img{width:60px;height:60px;}.cnt .of{grid-template-columns:1fr;gap:32px;}.cnt .ft{flex-direction:column;gap:8px;}
+.mb{width:88%;padding:28px;}.mb h3{font-size:32px;}
+#walk .c{font-size:60px;}#walk .ctr{font-size:42px;right:20px;bottom:20px;}#walk .ch{left:20px;bottom:20px;font-size:9px;}#walk .tl{left:20px;right:20px;top:18px;font-size:9px;}#walk .br{left:20px;right:20px;bottom:8px;}
+}
+</style>
+</head>
+<body class="grain">
+<div id="sprog"></div>
+
+<!-- WALKTHROUGH -->
+<div id="walk" onclick="skipWalk()">
+<div class="tl"><span>EST. 2009 / GORAKHPUR</span><span style="color:var(--accent)">WALKTHROUGH — RAJ / 001</span><span>CLICK TO SKIP</span></div>
+<div class="c" id="wc"><span class="mw"><span class="g">RAJ</span><span class="f">RAJ</span></span><span class="mw"><span class="g" style="font-style:italic">construction</span><span class="f" style="font-style:italic">construction</span></span></div>
+<div class="ch" id="wch">Standing at the frame.</div>
+<div class="ctr" id="wctr">000</div>
+<div class="br"><div class="bf" id="wbf"></div></div>
+</div>
+
+<!-- NAV -->
+<nav><div class="logo"><img src="logo-mark.png" alt="R"><span>Raj <em>Construction</em></span></div>
+<div class="links"><a href="#services">Services</a><a href="#safety">Safety</a><a href="#clients">Clients</a><a href="#query">Query</a><a href="#contact">Contact</a></div>
+<div style="display:flex;gap:10px;align-items:center"><button class="nb" onclick="toggleTheme()" style="padding:10px 12px" title="Toggle theme">◐</button><button class="nb" onclick="window.open('RAJ_Construction_v51.html','_blank')"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="4" r="2" stroke="#E5A53A" stroke-width="1"/><path d="M2 11c0-2 1.8-3.5 4-3.5s4 1.5 4 3.5" stroke="#E5A53A" stroke-width="1" fill="none"/></svg>Login</button><a href="#contact" class="nbf">Request brief ↗</a></div></nav>
+
+<!-- HERO -->
+<section class="hero"><div class="m eye"><span>01 / Infrastructure</span><span>A civil & structural execution partner — est. 2009</span><span>IN — 11 STATES</span></div>
+<h1><span class="rl"><span>Building</span></span><br><span class="rl"><span><em>india,</em></span></span><br><span class="rl"><span>delivering</span></span><br><span class="rl"><span><em>excellence.</em></span></span></h1>
+<div class="bt"><p data-r>For over a decade and a half, Raj Construction has transformed blueprints into landmarks — <span>executing critical civil, industrial and energy infrastructure for India's most consequential organisations.</span></p>
+<div class="st" data-r><div><div class="v" data-c="150" data-key="stat_turnover">0</div><div class="l">₹ Cr+ FY26 Turnover</div></div><div><div class="v" data-c="466" data-key="stat_orderbook">0</div><div class="l">₹ Cr+ Order Book</div></div><div><div class="v" data-c="73" data-key="stat_clients">0</div><div class="l">Clients</div></div><div><div class="v" data-c="48" data-key="stat_projects">0</div><div class="l">Live Projects</div></div></div></div></section>
+
+<!-- ABOUT -->
+<section class="about"><div class="eye" data-r><span class="no">02</span> — About</div>
+<div class="gr"><div><div class="eye" data-r style="margin-bottom:12px">— est. 2009 / Gorakhpur</div><div class="im" data-r></div></div>
+<div class="mn" id="mn" data-r>We are not merely a construction company. We are the trusted execution partner to India's most consequential organisations — when critical infrastructure demands excellence without compromise, it calls Raj Construction.</div></div></section>
+
+<!-- SERVICES -->
+<section class="services" id="services"><div class="eye" data-r><span class="no">03</span> — Services & Sectors <span style="float:right">06 areas</span></div>
+<h2 data-r>What we <em>build.</em></h2><div class="sg" id="srvg"></div></section>
+
+<!-- FINANCIAL -->
+<section class="fin"><div class="eye" data-r style="color:rgba(239,237,232,.66);border-top:1px solid rgba(239,237,232,.2);padding-top:14px"><span class="no">05</span> — Financial standing <span style="float:right">NSIC certified</span></div>
+<div class="fg"><div data-r><h2>Grown <em>4×</em><br>in seven years.</h2><p style="font-size:16px;line-height:1.55;color:rgba(239,237,232,.66);max-width:440px;margin-top:32px">Progressive year-on-year growth driven by repeat business, referrals, and a reputation that precedes every bid.</p></div><div data-r id="fc"></div></div></section>
+
+<!-- CLIENTS -->
+<section class="cli" id="clients"><div style="padding:0 48px"><div class="eye" data-r><span class="no">06</span> — Clients <span style="float:right">73+ active</span></div></div>
+<h2 data-r>Who we <em>build with.</em></h2><div class="mr"><div class="mi" id="m0"></div></div><div class="mr"><div class="mi" id="m1"></div></div></section>
+
+<!-- SAFETY -->
+<section class="saf" id="safety"><div class="eye" data-r><span class="no">07</span> — Safety — non-negotiable</div>
+<div class="sg" style="margin-top:60px"><div><h2 data-r>Speed is negotiable.<br><em>Safety isn't.</em></h2><p data-r style="font-size:16px;line-height:1.6;color:var(--muted);max-width:480px;margin-top:36px">Recognised across multiple sites and National Safety Weeks by India's most exacting client organisations.</p></div><div id="si" style="border-top:1px solid var(--line)"></div></div></section>
+
+<!-- FLEET -->
+<section class="flt"><div class="eye" data-r><span class="no">08</span> — Plant & Machinery <span style="float:right">Owned fleet</span></div>
+<h2 data-r>Mobilise at <em>scale.</em></h2><div class="flg" id="flg"></div></section>
+
+
+<!-- QUERY FORM -->
+<section style="padding:140px 48px;border-bottom:1px solid var(--line);" id="query">
+<div class="eye" data-r><span class="no">10</span> — Submit a query <span style="float:right">~24 hr response</span></div>
+<h2 data-r style="font-size:clamp(40px,8vw,88px);margin:48px 0 80px;max-width:18ch">Tell us about the <em style="color:var(--accent)">project.</em></h2>
+<form id="qform" onsubmit="submitQuery(event)" data-r style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);max-width:1100px">
+<div style="padding:18px 20px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)"><div class="eye" style="margin-bottom:8px"><span class="no">01</span> — Name</div><input required name="name" placeholder="Your name" style="width:100%;padding:12px 14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-family:'Inter Tight',sans-serif;font-size:15px;outline:none"></div>
+<div style="padding:18px 20px;border-bottom:1px solid var(--line)"><div class="eye" style="margin-bottom:8px"><span class="no">02</span> — Organisation</div><input name="org" placeholder="e.g. GAIL India Ltd." style="width:100%;padding:12px 14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-family:'Inter Tight',sans-serif;font-size:15px;outline:none"></div>
+<div style="padding:18px 20px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)"><div class="eye" style="margin-bottom:8px"><span class="no">03</span> — Email</div><input required type="email" name="email" placeholder="name@company.in" style="width:100%;padding:12px 14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-family:'Inter Tight',sans-serif;font-size:15px;outline:none"></div>
+<div style="padding:18px 20px;border-bottom:1px solid var(--line)"><div class="eye" style="margin-bottom:8px"><span class="no">04</span> — Phone</div><input type="tel" name="phone" placeholder="+91 —" style="width:100%;padding:12px 14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-family:'Inter Tight',sans-serif;font-size:15px;outline:none"></div>
+<div style="padding:18px 20px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)"><div class="eye" style="margin-bottom:8px"><span class="no">05</span> — Project type</div><select name="project_type" style="width:100%;padding:12px 14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-family:'Inter Tight',sans-serif;font-size:15px;outline:none;cursor:pointer"><option>Industrial & Energy</option><option>Gas Distribution (CNG/CGD)</option><option>Industrial Plant</option><option>Residential & Commercial</option><option>Telecom & Electrical</option><option>Roads & Civic Works</option><option>Pipeline & Terminal</option><option>Bioenergy / CBG</option><option>Power — Thermal & Solar</option><option>Turnkey EPC</option><option>Other</option></select></div>
+<div style="padding:18px 20px;border-bottom:1px solid var(--line)"><div class="eye" style="margin-bottom:8px"><span class="no">06</span> — Budget range</div><select name="budget" style="width:100%;padding:12px 14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-family:'Inter Tight',sans-serif;font-size:15px;outline:none;cursor:pointer"><option>< ₹10 Cr</option><option>₹10–50 Cr</option><option>₹50–100 Cr</option><option>₹100–500 Cr</option><option>₹500 Cr+</option><option>Undecided</option></select></div>
+<div style="padding:18px 20px;border-bottom:1px solid var(--line);grid-column:1/-1"><div class="eye" style="margin-bottom:8px"><span class="no">07</span> — Brief</div><textarea name="message" rows="4" placeholder="Scope, location, timeline, specifications…" style="width:100%;padding:14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-family:'Inter Tight',sans-serif;font-size:15px;outline:none;resize:vertical;line-height:1.55"></textarea></div>
+<div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:24px 0;flex-wrap:wrap;gap:16px">
+<div class="eye">By submitting you agree to our terms.</div>
+<button type="submit" id="qbtn" style="background:var(--fg);color:var(--bg);border:none;padding:18px 32px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:all .2s">Submit query <span style="color:var(--accent)">↗</span></button>
+</div>
+</form>
+<div id="qok" style="display:none;padding:48px;border:1px solid var(--line);background:var(--surface);max-width:720px">
+<div class="eye" style="color:var(--accent)">— received</div>
+<div style="font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:40px;line-height:1.1;letter-spacing:-.02em;margin:14px 0 18px">Thank you.</div>
+<p style="font-size:16px;line-height:1.6;color:var(--muted);max-width:520px">Our estimation desk will review your brief and respond within 24 hours.</p>
+</div>
+</section>
+
+
+<!-- QUERY FORM -->
+<section style="padding:140px 48px;border-bottom:1px solid var(--line);" id="query">
+<div class="eye" data-r><span class="no">10</span> — Submit a query <span style="float:right">~24 hr response</span></div>
+<h2 data-r style="font-size:clamp(40px,8vw,88px);margin:48px 0 80px;max-width:18ch">Tell us about the <em style="color:var(--accent)">project.</em></h2>
+<form id="qform" onsubmit="submitQuery(event)" data-r style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);max-width:1100px">
+<div style="padding:18px 20px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)"><div class="eye" style="margin-bottom:8px"><span class="no">01</span> — Name</div><input required name="name" placeholder="Your name" style="width:100%;padding:12px 14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-family:'Inter Tight',sans-serif;font-size:15px;outline:none"></div>
+<div style="padding:18px 20px;border-bottom:1px solid var(--line)"><div class="eye" style="margin-bottom:8px"><span class="no">02</span> — Organisation</div><input name="org" placeholder="e.g. GAIL India Ltd." style="width:100%;padding:12px 14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-family:'Inter Tight',sans-serif;font-size:15px;outline:none"></div>
+<div style="padding:18px 20px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)"><div class="eye" style="margin-bottom:8px"><span class="no">03</span> — Email</div><input required type="email" name="email" placeholder="name@company.in" style="width:100%;padding:12px 14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-family:'Inter Tight',sans-serif;font-size:15px;outline:none"></div>
+<div style="padding:18px 20px;border-bottom:1px solid var(--line)"><div class="eye" style="margin-bottom:8px"><span class="no">04</span> — Phone</div><input type="tel" name="phone" placeholder="+91 —" style="width:100%;padding:12px 14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-family:'Inter Tight',sans-serif;font-size:15px;outline:none"></div>
+<div style="padding:18px 20px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)"><div class="eye" style="margin-bottom:8px"><span class="no">05</span> — Project type</div><select name="project_type" style="width:100%;padding:12px 14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-family:'Inter Tight',sans-serif;font-size:15px;outline:none;cursor:pointer"><option>Industrial & Energy</option><option>Gas Distribution</option><option>Industrial Plant</option><option>Residential & Commercial</option><option>Telecom & Electrical</option><option>Roads & Civic Works</option><option>Pipeline & Terminal</option><option>Bioenergy / CBG</option><option>Turnkey EPC</option><option>Other</option></select></div>
+<div style="padding:18px 20px;border-bottom:1px solid var(--line)"><div class="eye" style="margin-bottom:8px"><span class="no">06</span> — Budget range</div><select name="budget" style="width:100%;padding:12px 14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-family:'Inter Tight',sans-serif;font-size:15px;outline:none;cursor:pointer"><option>< \u20B910 Cr</option><option>\u20B910\u201350 Cr</option><option>\u20B950\u2013100 Cr</option><option>\u20B9100\u2013500 Cr</option><option>\u20B9500 Cr+</option><option>Undecided</option></select></div>
+<div style="padding:18px 20px;border-bottom:1px solid var(--line);grid-column:1/-1"><div class="eye" style="margin-bottom:8px"><span class="no">07</span> — Brief</div><textarea name="message" rows="4" placeholder="Scope, location, timeline..." style="width:100%;padding:14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-family:'Inter Tight',sans-serif;font-size:15px;outline:none;resize:vertical;line-height:1.55"></textarea></div>
+<div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:24px 0;flex-wrap:wrap;gap:16px">
+<div class="eye">By submitting you agree to our terms.</div>
+<button type="submit" id="qbtn" style="background:var(--fg);color:var(--bg);border:none;padding:18px 32px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:all .2s">Submit query <span style="color:var(--accent)">\u2197</span></button>
+</div>
+</form>
+<div id="qok" style="display:none;padding:48px;border:1px solid var(--line);background:var(--surface);max-width:720px">
+<div class="eye" style="color:var(--accent)">\u2014 received</div>
+<div style="font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:40px;line-height:1.1;letter-spacing:-.02em;margin:14px 0 18px">Thank you.</div>
+<p style="font-size:16px;line-height:1.6;color:var(--muted);max-width:520px">Our estimation desk will review your brief and respond within 24 hours.</p>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="cnt" id="contact"><div class="eye" data-r style="color:rgba(239,237,232,.66);border-top:1px solid rgba(239,237,232,.2);padding-top:14px"><span class="no">09</span> — Commission a project <span style="float:right">rajconservices.com</span></div>
+<h2 data-r><img src="logo-mark.png" alt="">Build with <em>us.</em></h2>
+<div class="of" data-r><div><div class="ot">— Registered Office</div><div class="ol">Atair, Majhganwa</div><div class="ol">Gorakhpur — 273411</div><div class="ol">Uttar Pradesh</div></div><div><div class="ot">— Gorakhpur Branch</div><div class="ol">C-228-229, Buddha Vihar</div><div class="ol">Taramandal — 273010</div></div><div><div class="ot">— Lucknow Branch</div><div class="ol">Rishsita Mulberry Villa 24</div><div class="ol">Ansal API — 226030</div></div><div><div class="ot">— Direct</div><div class="ol oa">+91 88080 31111</div><div class="ol oa">+91 88080 32222</div><div class="ol oa" style="font-size:16px">rajconstructionservices@gmail.com</div></div></div>
+<div style="margin-top:80px;text-align:center"><button class="nbf" style="padding:20px 36px;font-size:12px" onclick="window.open('RAJ_Construction_v51.html','_blank')">Sign in to Dashboard ↗</button></div>
+<div class="ft"><span>© Raj Construction FY26</span><span>Infrastructure · Excellence · Trust</span></div></section>
+
+</div>
+
+<script>
+(function(){var t=0,s=null,D=2800,c=document.getElementById('wc'),ctr=document.getElementById('wctr'),bf=document.getElementById('wbf'),ch=document.getElementById('wch'),ws=document.querySelectorAll('.mw');function tk(n){if(!s)s=n;var raw=(n-s)/D;t=raw<0.7?raw:(raw<0.8?0.7+(raw-0.7)*2:0.7+0.2+(raw-0.8)*4);t=Math.min(1,t);ctr.textContent=String(Math.round(Math.min(1,t*1.15)*100)).padStart(3,'0');bf.style.width=t*100+'%';var sc=1+Math.pow(t,1.5)*3.6;c.style.transform='scale('+sc+')';c.style.opacity=Math.max(0,1-Math.pow(t,.7)*1.3);ch.textContent=t<.18?'Standing at the frame.':t<.42?'Doors part.':t<.72?'Depth planes pass.':'Building India.';if(t>.05)ws[0].classList.add('on');if(t>.1)ws[1].classList.add('on');if(t<1)requestAnimationFrame(tk);else document.getElementById('walk').classList.add('gone');}requestAnimationFrame(tk);})();
+function skipWalk(){document.getElementById('walk').classList.add('gone');}
+
+
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis');});},{rootMargin:'0px 0px -10% 0px',threshold:.01});
+document.querySelectorAll('[data-r]').forEach(function(el){io.observe(el);});
+window.addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('sprog').style.width=(h>0?window.scrollY/h*100:0)+'%';},{passive:true});
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,to=+el.getAttribute('data-c'),s=performance.now();function tk(n){var p=Math.min(1,(n-s)/1400);el.textContent=Math.round((1-Math.pow(1-p,3))*to);if(p<1)requestAnimationFrame(tk);}requestAnimationFrame(tk);cio.unobserve(el);});},{threshold:.3});
+document.querySelectorAll('[data-c]').forEach(function(el){cio.observe(el);});
+var mn=document.getElementById('mn');if(mn){var txt=mn.textContent;mn.innerHTML=txt.split(' ').map(function(w){var c='w';if(w.toLowerCase()==='raj'||w==='Construction.')c+=' acc';return'<span class="'+c+'">'+w+'</span>';}).join(' ');var mw=mn.querySelectorAll('.w');window.addEventListener('scroll',function(){var r=mn.getBoundingClientRect();var p=Math.max(0,Math.min(1,(window.innerHeight-r.top)/(window.innerHeight*.7)));mw.forEach(function(w,i){w.classList.toggle('lit',p>(i/mw.length));});},{passive:true});}
+var SRV=[{n:'01',t:'Industrial & Energy',d:'Civil works for gas, oil, power — pipeline terminals, thermal stations, bioenergy plants.',c:['GAIL','NTPC','HURL','Thermax']},{n:'02',t:'Gas Distribution',d:'CNG stations and CGD networks across 8+ states.',c:['GAIL Gas','Indian Oil','Green Gas']},{n:'03',t:'Industrial Plants',d:'Foundations, fabrication, equipment erection for sugar mills, fertiliser, air separation.',c:['Wuhuan','INOX Air','Balrampur Chini']},{n:'04',t:'Residential & Commercial',d:'Group housing, commercial complexes, 48,000 sqm townships.',c:['Paarth','Omaxe','Ansal']},{n:'05',t:'Telecom & Electrical',d:'A-Class Electricity Licence. Telecom infra for national operators.',c:['Airtel','Jio','Ericsson']},{n:'06',t:'Roads & Civic Works',d:'Public infrastructure under state agencies, NPCC, PDIL, PWD.',c:['NPCC','PDIL','PWD']}];
+var sg=document.getElementById('srvg');SRV.forEach(function(s){var d=document.createElement('div');d.className='sc';d.setAttribute('data-r','');d.innerHTML='<div class="sn">— '+s.n+'</div><h3>'+s.t+'</h3><p>'+s.d+'</p><div class="tg">'+s.c.map(function(c){return'<span>'+c+'</span>';}).join('')+'</div>';sg.appendChild(d);io.observe(d);});
+var FN=[[2018,37],[2019,49],[2020,51],[2021,80],[2022,112],[2023,113],[2024,128],[2025,150]];var W=1100,H=360,mx=160;var ps=FN.map(function(d,i){return[(i/(FN.length-1))*W,H-(d[1]/mx)*H];});var pa=ps.map(function(p,i){return(i===0?'M':'L')+p[0]+','+p[1];}).join(' ');var ar=pa+' L'+W+','+H+' L0,'+H+' Z';var sv='<svg viewBox="0 0 '+W+' '+(H+40)+'" style="width:100%;height:auto">';[.25,.5,.75,1].forEach(function(t){sv+='<line x1="0" x2="'+W+'" y1="'+(H-t*H)+'" y2="'+(H-t*H)+'" stroke="rgba(239,237,232,.15)" stroke-width="1" stroke-dasharray="2 4"/>';});sv+='<path d="'+ar+'" fill="#E5A53A" opacity="0.08"/><path d="'+pa+'" fill="none" stroke="#E5A53A" stroke-width="1.5"/>';ps.forEach(function(p,i){sv+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" class="pt"/><text x="'+p[0]+'" y="'+(H+20)+'" text-anchor="middle" font-size="10" letter-spacing=".1em">FY'+String(FN[i][0]).slice(2)+'</text><text x="'+p[0]+'" y="'+(p[1]-10)+'" text-anchor="middle" class="vl">'+FN[i][1]+'</text>';});document.getElementById('fc').innerHTML=sv+'</svg>';
+var CL=['NTPC','GAIL India','GAIL Gas','Indian Oil','HPCL','BPCL','Adani Infra','Adani Total Gas','Reliance Industries','Reliance Jio','L&T','Wuhuan','Thermax','INOX Air','Engineers India','PDIL','Balrampur Chini','HURL','Yash Pakka','Aavantika Gas','Green Gas','Bharti Airtel','Ericsson','Indus Towers','Paarth','Ansal API','Omaxe','Thyssenkrupp','DPS','NPCC'];
+['m0','m1'].forEach(function(id,row){var el=document.getElementById(id);var items=CL.filter(function(_,i){return row===0?i%2===0:i%2===1;});el.innerHTML=items.concat(items).map(function(c,i){return'<span'+(i%3===0?' style="font-style:italic"':'')+'>'+c+'</span>';}).join('');});
+var SAF=[{v:'10,000,000',l:'Safe man-hours',d:'Wuhuan / Talcher — zero lost-time injury'},{v:'8,500,000',l:'Safe man-hours',d:'PDIL / Wuhuan Talcher — zero LTI'},{v:'1,000,000',l:'Safe man-hours',d:'EIL — Dobhi-Durgapur pipeline'},{v:'01',l:'Best Safety Award',d:'Thermax Bioenergy — Reliance Prayagraj'}];
+var si=document.getElementById('si');SAF.forEach(function(s){var d=document.createElement('div');d.className='si';d.setAttribute('data-r','');d.innerHTML='<div><div class="eye" style="margin-bottom:8px">'+s.l+'</div><div style="font-size:13px;line-height:1.5;max-width:380px">'+s.d+'</div></div><div class="nm">'+s.v+'</div>';si.appendChild(d);io.observe(d);});
+var FL=[['3','Batching Plants'],['35','Transit Mixers'],['8','Concrete Pumps'],['15','JCBs'],['22','Hyva Trucks'],['20','Trucks'],['15','Self-Loading'],['13','Generators'],['2','Tower Cranes'],['13,000','Shuttering (SQM)'],['350','Scaffolding (MT)'],['28','Mixers']];
+var fg=document.getElementById('flg');FL.forEach(function(f){var d=document.createElement('div');d.className='flc';d.setAttribute('data-r','');d.innerHTML='<div class="v">'+f[0]+'</div><div class="l">'+f[1]+'</div>';fg.appendChild(d);io.observe(d);});
+
+
+function setTab(b){document.querySelectorAll('.mb .tabs button').forEach(function(x){x.classList.remove('ac');});b.classList.add('ac');document.getElementById('lb').innerHTML='Sign in — '+b.textContent.toLowerCase()+' portal <span style="color:var(--accent);margin-left:10px">↗</span>';}
+var _lp=document.getElementById('lp');if(_lp)_lp.addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
+async function doLogin(){var e=document.getElementById('le').value.trim(),p=document.getElementById('lp').value,m=document.getElementById('lmsg'),b=document.getElementById('lb');m.className='lm';if(!e||!p){m.className='lm err';m.textContent='Email and password required.';return;}b.disabled=true;b.textContent='Signing in...';try{var r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,password:p})});var d=await r.json();if(d.token){localStorage.setItem('raj_backend_token',d.token);localStorage.setItem('raj_backend_url',location.origin);m.className='lm ok';m.textContent='Access granted. Redirecting...';setTimeout(function(){location.href='RAJ_Construction_v51.html';},800);}else{m.className='lm err';m.textContent=d.error||'Invalid credentials.';}}catch(x){m.className='lm err';m.textContent='Cannot connect to server.';}b.disabled=false;b.innerHTML='Sign in <span style="color:var(--accent);margin-left:10px">↗</span>';}
+
+
+// Load dynamic content from backend
+(function(){
+  fetch('/api/site-content').then(function(r){return r.json();}).then(function(d){
+    // Update stats
+    document.querySelectorAll('[data-key]').forEach(function(el){
+      var k=el.getAttribute('data-key');
+      if(d[k]){
+        el.setAttribute('data-c',d[k]);
+        el.textContent=d[k];
+      }
+    });
+    // Update stat labels
+    var labels={'stat_turnover_label':0,'stat_orderbook_label':1,'stat_clients_label':2,'stat_projects_label':3};
+    var statLabels=document.querySelectorAll('.st .l');
+    for(var k in labels){if(d[k]&&statLabels[labels[k]])statLabels[labels[k]].textContent=d[k];}
+    // Update headlines  
+    if(d.safety_headline){var sh=document.querySelector('.saf h2');if(sh){var p=d.safety_headline.split('.');sh.innerHTML=p[0]+'.<br><em>'+p.slice(1).join('.')+'</em>';}}
+    if(d.fleet_headline){var fh=document.querySelector('.flt h2');if(fh){var p=d.fleet_headline.split(' ');var last=p.pop();fh.innerHTML=p.join(' ')+' <em>'+last+'</em>';}}
+    if(d.financial_headline){var fnh=document.querySelector('.fin h2');if(fnh){var p=d.financial_headline.split(' ');fnh.innerHTML=p.slice(0,-3).join(' ')+' <em>'+p.slice(-3).join(' ')+'</em>';}}
+    if(d.about_text){var mn=document.getElementById('mn');if(mn){mn.textContent=d.about_text;
+      // Re-apply word animation
+      var txt=mn.textContent;mn.innerHTML=txt.split(' ').map(function(w){var c='w';if(w.toLowerCase()==='raj'||w==='Construction.')c+=' acc';return '<span class="'+c+'">'+w+'</span>';}).join(' ');
+    }}
+  }).catch(function(){});
+})();
+
+
+function toggleTheme(){
+  var d=document.documentElement;
+  var dark=d.getAttribute('data-dark')==='1';
+  if(dark){
+    d.removeAttribute('data-dark');
+    d.style.setProperty('--bg','#EFEDE8');d.style.setProperty('--fg','#0F1E3D');
+    d.style.setProperty('--muted','rgba(15,30,61,0.55)');d.style.setProperty('--line','rgba(15,30,61,0.18)');
+    d.style.setProperty('--lineS','rgba(15,30,61,0.35)');d.style.setProperty('--surface','#E3E1DB');
+    d.style.setProperty('--invBg','#0F1E3D');d.style.setProperty('--invFg','#EFEDE8');
+    document.body.style.background='#EFEDE8';
+  } else {
+    d.setAttribute('data-dark','1');
+    d.style.setProperty('--bg','#0B1430');d.style.setProperty('--fg','#EFEDE8');
+    d.style.setProperty('--muted','rgba(239,237,232,0.6)');d.style.setProperty('--line','rgba(239,237,232,0.16)');
+    d.style.setProperty('--lineS','rgba(239,237,232,0.32)');d.style.setProperty('--surface','#111B3D');
+    d.style.setProperty('--invBg','#EFEDE8');d.style.setProperty('--invFg','#0F1E3D');
+    document.body.style.background='#0B1430';
+  }
+  try{localStorage.setItem('raj_theme',dark?'light':'dark');}catch(e){}
+}
+if(localStorage.getItem('raj_theme')==='dark'){toggleTheme();}
+
+async function submitQuery(e){
+  e.preventDefault();
+  var f=document.getElementById('qform');
+  var d={name:f.name.value,org:f.org.value,email:f.email.value,phone:f.phone.value,project_type:f.project_type.value,budget:f.budget.value,message:f.message.value};
+  var btn=document.getElementById('qbtn');
+  btn.disabled=true;btn.textContent='Sending...';
+  try{
+    var r=await fetch('/api/queries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+    var res=await r.json();
+    if(res.ok){f.style.display='none';document.getElementById('qok').style.display='block';}
+    else{alert(res.error||'Failed');}
+  }catch(x){alert('Cannot connect to server.');}
+  btn.disabled=false;btn.textContent='Submit query \u2197';
+}
+</script>
+</body>
+</html>
